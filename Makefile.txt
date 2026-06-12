@@ -1,0 +1,26 @@
+CC      = gcc
+CFLAGS  = -Wall -Wextra -g -I include \
+          $(shell pkg-config --cflags gtk+-3.0)
+LDFLAGS = $(shell pkg-config --libs gtk+-3.0) \
+          -lpthread -lrt
+
+SRCS    = src/main.c src/shared.c src/student.c src/admin.c
+TARGET  = quiz_system
+
+.PHONY: all clean run install-deps
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+	@echo "Build OK → ./$(TARGET)"
+
+run: all
+	./$(TARGET)
+
+install-deps:
+	sudo apt-get update
+	sudo apt-get install -y libgtk-3-dev build-essential
+
+clean:
+	rm -f $(TARGET)
